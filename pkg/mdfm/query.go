@@ -96,7 +96,8 @@ func Exists(field string) Predicate {
 	}
 }
 
-// Comparison: gt/gte/lt/lte (numbers or dates). If type mismatches, falls back to string compare.
+// GreaterThan returns a predicate that matches documents where field > value.
+// It compares numbers, dates, and booleans when possible; otherwise it falls back to string comparison.
 func GreaterThan(field, value string, opt options) Predicate {
 	return func(d *Document) bool {
 		var v any
@@ -110,12 +111,21 @@ func GreaterThan(field, value string, opt options) Predicate {
 		return cmpValues(v, value, opt.insensitive) > 0
 	}
 }
+
+// GreaterOrEqual returns a predicate that matches documents where field >= value.
+// It compares numbers, dates, and booleans when possible; otherwise it falls back to string comparison.
 func GreaterOrEqual(field, value string, opt options) Predicate {
 	return func(d *Document) bool { return cmpValues(fieldValue(d, field), value, opt.insensitive) >= 0 }
 }
+
+// LessThan returns a predicate that matches documents where field < value.
+// It compares numbers, dates, and booleans when possible; otherwise it falls back to string comparison.
 func LessThan(field, value string, opt options) Predicate {
 	return func(d *Document) bool { return cmpValues(fieldValue(d, field), value, opt.insensitive) < 0 }
 }
+
+// LessOrEqual returns a predicate that matches documents where field <= value.
+// It compares numbers, dates, and booleans when possible; otherwise it falls back to string comparison.
 func LessOrEqual(field, value string, opt options) Predicate {
 	return func(d *Document) bool { return cmpValues(fieldValue(d, field), value, opt.insensitive) <= 0 }
 }
