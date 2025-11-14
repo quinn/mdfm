@@ -1,6 +1,6 @@
 # mdfm — Markdown Frontmatter Search (CLI + Go library)
 
-`mdfm` is a small Go library and CLI that scans a directory tree for Markdown files and makes them searchable/filterable based on **frontmatter** (YAML or TOML).  
+`mdfm` is a small Go library and CLI that scans a directory tree for Markdown files and makes them searchable/filterable based on **frontmatter** (YAML or TOML).
 It’s designed to be embedded into other Go projects _and_ used directly as a command-line tool.
 
 ## Features
@@ -23,7 +23,7 @@ It’s designed to be embedded into other Go projects _and_ used directly as a c
 ## Install (CLI)
 
 ```bash
-go install ./cmd/mdfm@latest
+go install go.quinn.io/mdfm/cmd/mdfm@latest
 # or build locally
 go build -o mdfm ./cmd/mdfm
 ```
