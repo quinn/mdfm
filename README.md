@@ -84,8 +84,8 @@ func main() {
 
     // Build a predicate (author == "Alice" AND tag contains "go")
     pred := mdfm.And(
-        mdfm.Eq("author", "Alice", mdfm.CaseInsensitive(false)),
-        mdfm.Contains("tags", "go", mdfm.CaseInsensitive(true)),
+        mdfm.Eq("author", "Alice"),
+        mdfm.Contains("tags", "go"),
     )
 
     filtered := mdfm.Filter(docs, pred)
